@@ -2,6 +2,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int Max(int a, int b){
+    if(a>=b) 
+        return a;
+    else 
+        return b;
+}
 struct BstNode{
     int data;
     struct BstNode *left;
@@ -29,10 +35,36 @@ void Display(struct BstNode* root){
         printf("%d ",root->data);
         Display(root->right);
     }
-
-
 }
 
+void PreDisplay(struct BstNode* root){
+  
+    if(root==NULL)
+        return;
+    else{
+        printf("%d ",root->data);
+        PreDisplay(root->left);
+        PreDisplay(root->right);
+    }
+}
+
+void PostDisplay(struct BstNode* root){
+  
+    if(root==NULL)
+        return;
+    else{
+        PostDisplay(root->left);
+        PostDisplay(root->right);
+        printf("%d ",root->data);
+    }
+}
+
+
+int findHeight(struct BstNode* root){
+    if(root==NULL)
+        return -1;
+    return Max(findHeight(root->left),findHeight(root->right))+1;
+}
 struct BstNode* Insert(struct BstNode *root, int data){
     if(root==NULL){
         root=CreateNewNode(data);
@@ -83,6 +115,7 @@ int main(){
      root= Insert(root,35);
     
      root=Insert(root,-1);
+         root=Insert(root,-5);
      printf("\n Inorder traversal of the tree is: ");
       Display(root);
      struct BstNode *samllest=FindMin(root);
@@ -95,6 +128,18 @@ int main(){
 
      printf("\n %d, is the minimum of the tree",samllest->data);
      printf("\n %d, is the maximum of the tree",greatest->data);
+    printf("\n %d, is the height of the tree",findHeight(root));
+    
+    
+    printf("\n Inorder traversal of the tree is: ");
+    Display(root);
+    printf("\n Preorder traversal of the tree is: ");
+    PreDisplay(root);
+ 
+    printf("\n Postorder traversal of the tree is: ");
+    PostDisplay(root);
+    
+
 
 
     return 0;
