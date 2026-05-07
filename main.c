@@ -21,6 +21,7 @@ struct BstNode* CreateNewNode(int data){
 }
 
 void Display(struct BstNode* root){
+  
     if(root==NULL)
         return;
     else{
@@ -57,6 +58,15 @@ struct BstNode*temp=root;
 return temp;
 }
 
+struct BstNode* FindMax(struct BstNode* root){
+    if(root==NULL) return root;
+    if (root->right!=NULL)
+        return root=FindMax(root->right);
+    else
+        return root;
+}
+
+
 
 int main(){
         struct BstNode *root;
@@ -73,9 +83,19 @@ int main(){
      root= Insert(root,35);
     
      root=Insert(root,-1);
+     printf("\n Inorder traversal of the tree is: ");
       Display(root);
      struct BstNode *samllest=FindMin(root);
+     printf("\n Inorder traversal of the tree is: ");
+      Display(root);
+    struct BstNode *greatest=FindMax(root);
+    printf("\n Inorder traversal of the tree is: ");
+      
+     Display(root);
+
      printf("\n %d, is the minimum of the tree",samllest->data);
+     printf("\n %d, is the maximum of the tree",greatest->data);
+
 
     return 0;
 }
