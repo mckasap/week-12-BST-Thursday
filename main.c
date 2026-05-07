@@ -47,6 +47,17 @@ struct BstNode* Insert(struct BstNode *root, int data){
     return root;
     }
 
+struct BstNode* FindMin(struct BstNode *root){
+// root migth be null 
+    if(root==NULL) return NULL;
+struct BstNode*temp=root;
+    while (temp->left!=NULL) 
+        temp= temp->left;
+
+return temp;
+}
+
+
 int main(){
         struct BstNode *root;
 
@@ -60,7 +71,12 @@ int main(){
      root= Insert(root,17);
      root= Insert(root,25);
      root= Insert(root,35);
-     Display(root);
+    
+     root=Insert(root,-1);
+      Display(root);
+     struct BstNode *samllest=FindMin(root);
+     printf("\n %d, is the minimum of the tree",samllest->data);
+
     return 0;
 }
 
