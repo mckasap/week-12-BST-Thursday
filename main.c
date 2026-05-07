@@ -1,6 +1,54 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+struct Node{
+    int data;
+    struct Node *next;
+};
+struct Node* CreateNewNodeForQueue(int data){
+    struct Node* newNode;
+    newNode=(struct Node*)malloc(sizeof(struct Node));
+    newNode->data=data;
+    newNode->next=NULL;
+    return newNode;
+}
+struct Queue{
+    struct Node *front;
+    struct Node *rear;
+};
+
+struct Queue* CreateNewQueue(){
+    struct Queue* newQueue;
+    newQueue=(struct Queue*)malloc(sizeof(struct Queue));
+    newQueue->front=NULL;
+    newQueue->rear=NULL;
+    return newQueue;
+}
+void Enqueue(struct Queue* queue, int data){
+    struct Node* newNode=CreateNewNodeForQueue(data);
+    if(queue->rear==NULL){
+        queue->front=newNode;
+        queue->rear=newNode;
+    }
+    else{
+        queue->rear->next=newNode;
+        queue->rear=newNode;
+    }
+}
+int Dequeue(struct Queue* queue){
+    if(queue->front==NULL){
+        printf("Queue is empty");
+        return -1;
+    }
+    int data=queue->front->data;
+    struct Node* temp=queue->front;
+    queue->front=queue->front->next;
+    free(temp);
+    if(queue->front==NULL){
+        queue->rear=NULL;
+    }
+    return data;
+}   
 
 int Max(int a, int b){
     if(a>=b) 
@@ -48,6 +96,19 @@ void PreDisplay(struct BstNode* root){
     }
 }
 
+void LevelOrderDisplay(struct BstNode* root){
+    if(root==NULL) return;
+    struct Queue* queue=CreateNewQueue();
+    Enqueue(queue,root->data);
+    while(queue->front!=NULL){
+        int data=Dequeue(queue);
+        printf("%d ",data);
+        if(root->left!=NULL)
+            Enqueue(queue,root->left->data);
+        if(root->right!=NULL)
+            Enqueue(queue,root->right->data);
+    }
+}   
 void PostDisplay(struct BstNode* root){
   
     if(root==NULL)
@@ -139,7 +200,8 @@ int main(){
     printf("\n Postorder traversal of the tree is: ");
     PostDisplay(root);
     
-
+printf("\n Level order traversal of the tree is: ");
+LevelOrderDisplay(root);
 
 
     return 0;
